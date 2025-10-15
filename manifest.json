@@ -1,0 +1,57 @@
+{
+   "author": "Ñasir Ali",
+   "manifest_version": 3,
+   "name": "Facebook Auto Poster",
+   "short_name": "FAP",
+   "description": "Auto-poster for Facebook groups, allowing you to publish posts to multiple groups simultaneously. Perfect for marketers, community managers, and anyone looking to engage with a wide audience efficiently",
+   "version": "1.5.3.4",
+   "minimum_chrome_version": "88",
+
+   "icons": {
+      "128": "icons/128.png",
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+   },
+
+   "background": {
+      "service_worker": "/js/background/background.js",
+
+      "type": "module"
+   },
+
+   "action": {
+      "default_icon": "icons/128.png",
+      "default_popup": "html/popup.html",
+      "default_title": "Facebook Auto Poster"
+   },
+
+   "content_scripts": [
+      {
+         "matches": [
+            "*://*.facebook.com/*"
+         ],
+         "js": [
+            "js/content.js"
+         ],
+         "run_at": "document_end"
+      }
+   ],
+
+   "permissions": [
+      "tabs",
+      "storage",
+      "activeTab",
+      "webRequest",
+      "contextMenus",
+      "notifications",
+      "declarativeNetRequest",
+      "declarativeNetRequestWithHostAccess"
+   ],
+
+   "host_permissions": [
+      
+      "*://*.facebook.com/*"
+   ]
+
+}
